@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teste de Proficiência em Português (Portugal) — 30 Q</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --accent: #1867b3;
+      --muted: #6b7280;
+      --success: #138000;
+    }
+    html,body {
+      height:100%;
+      margin:0;
+      font-family: Inter, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:#111827;
+    }
+    .container {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 24px;
+    }
+    header {
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    header h1 {
+      margin:0;
+      font-size:20px;
+    }
+    .card {
+      background:var(--card);
+      border-radius:10px;
+      padding:20px;
+      box-shadow: 0 6px 18px rgba(13, 30, 59, 0.06);
+      margin-bottom:14px;
+    }
+    .meta {
+      font-size:14px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+    label.inline {
+      display:block;
+      margin-bottom:8px;
+      font-weight:600;
+    }
+    .field {
+      display:flex;
+      gap:8px;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+    input[type="text"], input[type="email"] {
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #e6e9ee;
+      min-width:200px;
+      font-size:16px;
+    }
+    .question {
+      margin-bottom:18px;
+    }
+    .question h3 {
+      margin:0 0 8px 0;
+      font-size:16px;
+    }
+    .options label {
+      display:block;
+      margin:6px 0;
+      cursor:pointer;
+      padding:12px 10px;
+      border-radius:8px;
+      border:1px solid transparent;
+      font-size:16px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .options input {
+      margin-right:10px;
+      transform: scale(1.3);
+    }
+    .options label:hover, .options label:active {
+      background:#f3f6fb;
+      border-color:#e1e8f6;
+    }
+    .actions {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    button {
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:14px 20px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      font-size:17px;
+      min-width:120px;
+    }
+    button.secondary {
+      background:#fff;
+      color:var(--accent);
+      border:1px solid #cfe1fb;
+    }
+    .result {
+      margin-top:14px;
+      padding:14px;
+      border-radius:8px;
+      background:#f0f9f6;
+      border:1px solid #d6f0df;
+      color:var(--success);
+      font-weight:700;
+      font-size:18px;
+    }
+    .small {
+      font-size:15px;
+      color:var(--muted);
+    }
+    footer {
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    pre {
+      white-space:pre-wrap;
+      word-wrap:break-word;
+    }
+    @media (max-width:700px) {
+      .container {
+        padding: 8px;
+        margin: 0;
+        max-width: 100vw;
+      }
+      header {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+      }
+      .card {
+        padding: 12px 6px;
+        border-radius: 7px;
+      }
+      .field {
+        flex-direction:column;
+        gap:6px;
+      }
+      .question h3 {
+        font-size:15px;
+      }
+      .options label {
+        font-size:15px;
+        padding: 10px 7px;
+      }
+      button {
+        font-size:15px;
+        padding: 12px 10px;
+        min-width: 90px;
+      }
+      .result {
+        font-size:16px;
+      }
+      .small {
+        font-size:13px;
+      }
+    }
+    @media (max-width:400px) {
+      .container {
+        padding: 2px;
+      }
+      .card {
+        padding: 6px 2px;
+      }
+      button {
+        font-size:13px;
+        padding: 8px 4px;
+        min-width: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Teste de Proficiência em Português (Portugal) — 30 questões</h1>
+        <div class="meta">Duração aproximada: 15–25 minutos. Todos os itens são de escolha múltipla; correção automática.</div>
+      </div>
+    </header>
+    <div class="card">
+      <div class="small" style="margin-bottom:8px;">Preencha os campos abaixo (opcional: para identificação dos resultados)</div>
+      <div class="field">
+        <input id="name" type="text" placeholder="Nome (opcional)" />
+        <input id="email" type="email" placeholder="E-mail (opcional)" />
+        <select id="lang">
+          <option value="pt">Português (Portugal)</option>
+        </select>
+      </div>
+      <div class="small" style="margin-bottom:12px;">
+        Instruções: Escolha UMA opção por pergunta e clique em <strong>Submeter</strong> no fim. Para melhores resultados, responda sem consultar o Google.
+      </div>
+      <form id="quizForm" class="small" onsubmit="return false;">
+        <div id="questionsContainer"></div>
+        <div class="actions">
+          <button id="submitBtn" type="button" onclick="handleSubmit()">Submeter</button>
+          <button id="resetBtn" type="button" class="secondary" onclick="resetQuiz()">Repor respostas</button>
+          <button id="downloadBtn" type="button" class="secondary" onclick="downloadCSV()" style="display:none">Descarregar resultado (CSV)</button>
+          <button id="mailBtn" type="button" class="secondary" onclick="openMailClient()" style="display:none">Enviar resultado por e-mail</button>
+        </div>
+        <div id="resultArea" style="margin-top:16px;"></div>
+      </form>
+    </div>
+    <div class="card small">
+      <strong>Sobre a avaliação</strong>
+      <p style="margin:8px 0 0 0;">
+        Pontuação total: <strong>30</strong>. Níveis:
+        <ul style="margin:6px 0 0 18px 18px;">
+          <li><strong>Beginner</strong>: 0–14</li>
+          <li><strong>Intermediate</strong>: 15–23</li>
+          <li><strong>Advanced</strong>: 24–30</li>
+        </ul>
+      </p>
+      <p style="margin-top:8px;">O teste dá boa indicação do nível geral (com foco em gramática, vocabulário e compreensão). Para confirmação final, recomendo uma breve prova oral.</p>
+    </div>
+    <footer>Desenvolvido por si — entregue por link. Pode hospedar o ficheiro onde quiser.</footer>
+  </div>
+  <script>
+    // Questions: 30 items (Portuguese (Portugal) — mixed difficulty)
+    const questions = [
+      // ...existing questions array (same as your original code)...
+      { q: '1. Como se diz "book" em português?', options: ['Mesa', 'Livro', 'Porta', 'Janela'], correct: 1 },
+      { q: '2. Qual é o plural de "cão"?', options: ['Cães', 'Cãos', 'Cãoses', 'Cão'], correct: 0 },
+      { q: '3. Complete: "Ele ___ professor." (verbo "ser", presente)', options: ['sou', 'és', 'é', 'são'], correct: 2 },
+      { q: '4. Tradução de "Good morning"', options: ['Boa noite', 'Boa tarde', 'Bom dia', 'Até logo'], correct: 2 },
+      { q: '5. Complete: "Eu ___ Maria."', options: ['és', 'sou', 'estamos', 'são'], correct: 1 },
+      { q: '6. Qual é o feminino de "amigo"?', options: ['amigue', 'amiga', 'amigs', 'amigona'], correct: 1 },
+      { q: '7. Qual destas palavras é um número?', options: ['Verde', 'Dois', 'Grande', 'Escola'], correct: 1 },
+      { q: '8. Passado: "Ontem nós ___ ao cinema."', options: ['fomos', 'vamos', 'íamos', 'ir'], correct: 0 },
+      { q: '9. Tradução: "She is working."', options: ['Ela trabalha', 'Ela está a trabalhar', 'Ela trabalhava', 'Ela trabalhando'], correct: 1 },
+      { q: '10. Complete: "Se eu ___ dinheiro, comprava uma casa."', options: ['tenho', 'tivesse', 'terei', 'teria'], correct: 1 },
+      { q: '11. Qual é o advérbio correto: "Ele fala muito ___."', options: ['bom', 'bem', 'melhor', 'bons'], correct: 1 },
+      { q: '12. Plural de "cidadão"', options: ['cidadões', 'cidadãs', 'cidadãos', 'cidadõeses'], correct: 2 },
+      { q: '13. Tradução: "I have been studying Portuguese for two years."', options: [ 'Estudo português há dois anos', 'Estudei português durante dois anos', 'Estou a estudar português em dois anos', 'Estudava português por dois anos'], correct: 0 },
+      { q: '14. Qual frase está correta?', options: ['Eu gosto de ler livros', 'Eu gosto ler livros', 'Eu de gosto ler livros', 'Eu gosto a ler livros'], correct: 0 },
+      { q: '15. Complete: "Se ele ___ chegado mais cedo, teria encontrado o professor."', options: ['tinha', 'teria', 'tivesse', 'terá'], correct: 2 },
+      { q: '16. Tradução: "Despite the rain, we played football."', options: ['Apesar da chuva, jogámos futebol', 'Embora chovendo, jogámos futebol', 'Mesmo que chuva, jogámos futebol', 'Se não fosse a chuva, jogámos futebol'], correct: 0 },
+      { q: '17. Qual frase usa o futuro do conjuntivo?', options: ['Quando fores a Lisboa, visita-me', 'Quando foste a Lisboa, visita-me', 'Quando ias a Lisboa, visita-me', 'Quando fostes a Lisboa, visita-me'], correct: 0 },
+      { q: '18. Escolhe a frase correta:', options: ['Ele pediu para que eu ajudasse', 'Ele pediu para que eu ajudava', 'Ele pediu para que eu ajuda', 'Ele pediu para que eu ajudo'], correct: 0 },
+      { q: '19. Voz passiva de: "O governo aprovou a lei."', options: ['A lei é aprovada pelo governo', 'O governo é aprovado pela lei', 'A lei aprova pelo governo', 'O governo aprovava a lei'], correct: 0 },
+      { q: '20. Uso correto de pronomes clíticos?', options: ['Ele viu-me ontem', 'Ele me viu ontem', 'Ontem ele viu-me-me', 'Me ele viu ontem'], correct: 0 },
+      { q: '21. Qual a grafia correta?', options: ['ação', 'assão', 'açâo', 'assãp'], correct: 0 },
+      { q: '22. Preposição correta: "Eu gosto ___ chocolate."', options: ['de', 'a', 'em', 'para'], correct: 0 },
+      { q: '23. Qual a tradução de "My parents live in Lisbon."', options: ['Meus pais vivem em Lisboa', 'Meus pais moram em Lisboa', 'Os meus pais vivem em Lisboa', 'Todas as anteriores (melhor opção regional)'], correct: 2 },
+      { q: '24. Tradução: "I would like to learn Portuguese better."', options: [ 'Eu gostaria de aprender português melhor', 'Queria aprender português melhor', 'Gostaria de aprender melhor o português', 'Todas as opções são aceitáveis, mas (c) soa mais natural' ], correct: 3 },
+      { q: '25. Futuro simples: "Amanhã eu ___ ao médico."', options: ['irei', 'fui', 'ia', 'vou ser'], correct: 0 },
+      { q: '26. Escolhe a frase com "apesar de" corretamente usada:', options: [ 'Apesar de estar cansado, fui trabalhar', 'Apesar estar cansado, fui trabalhar', 'Apesar de estar cansado fui trabalhar (falta vírgula)', 'Apesar estar cansado, fui trabalharam' ], correct: 0 },
+      { q: '27. Exemplo de futuro do conjuntivo (frase correta):', options: [ 'Se eu for eleito, cumprirei a promessa', 'Se eu for eleito, cumpriria a promessa', 'Se eu fosse eleito, cumprirei a promessa', 'Se eu iria eleito, cumpriria a promessa' ], correct: 0 },
+      { q: '28. Qual frase tem acordo correto entre sujeito e verbo?', options: ['A maioria das pessoas gosta de música', 'A maioria das pessoas gostam de música', 'A maiorias das pessoas gosta de música', 'A maioria das pessoa gostavam'], correct: 0 },
+      { q: '29. Tradução: "If I had more time, I would study every day."', options: [ 'Se eu tivesse mais tempo, estudaria todos os dias', 'Se eu tiver mais tempo, estudarei todos os dias', 'Se eu teria mais tempo, eu estuda todos os dias', 'Se eu teria mais tempo, estudaria todos os dias' ], correct: 0 },
+      { q: '30. Uso correto de pronomes: "Eu ___ comprei ontem." (referindo-se à camisola feminina)', options: ['a', 'o', 'lhe', 'nos'], correct: 0 }
+    ];
+    // Render questions dynamically
+    const container = document.getElementById('questionsContainer');
+    function renderQuestions() {
+      container.innerHTML = '';
+      questions.forEach((item, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question card';
+        const qTitle = document.createElement('h3');
+        qTitle.innerText = item.q;
+        qDiv.appendChild(qTitle);
+        const opts = document.createElement('div');
+        opts.className = 'options';
+        item.options.forEach((opt, i) => {
+          const id = `q${idx}_opt${i}`;
+          const label = document.createElement('label');
+          label.htmlFor = id;
+          label.innerHTML = `<input type="radio" name="q${idx}" id="${id}" value="${i}"> ${opt}`;
+          opts.appendChild(label);
+        });
+        qDiv.appendChild(opts);
+        container.appendChild(qDiv);
+      });
+    }
+    renderQuestions();
+    // Utility to check all answered
+    function allAnswered() {
+      for (let i = 0; i < questions.length; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!sel) return false;
+      }
+      return true;
+    }
+    // Submit handler
+    function handleSubmit() {
+      if (!allAnswered()) {
+        if (!confirm('Nem todas as perguntas estão respondidas. Deseja submeter na mesma?')) {
+          return;
+        }
+      }
+      let score = 0;
+      const answers = [];
+      for (let i = 0; i < questions.length; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        const value = sel ? Number(sel.value) : null;
+        answers.push(value);
+        if (value !== null && value === questions[i].correct) score++;
+      }
+      // Level mapping
+      let level = '';
+      if (score <= 14) level = 'Beginner';
+      else if (score <= 23) level = 'Intermediate';
+      else level = 'Advanced';
+      const percent = Math.round((score / questions.length) * 100);
+      const name = document.getElementById('name').value.trim() || '—';
+      const email = document.getElementById('email').value.trim() || '—';
+      const timestamp = new Date().toISOString();
+      // Build result display
+      const resultArea = document.getElementById('resultArea');
+      resultArea.innerHTML = `<div class="result">
+        Pontuação: ${score} / ${questions.length} — ${percent}%<br>
+        Nível: ${level} <span style="font-weight:500; color:#334155;">• ${timestamp.split('T').join(' ')}</span>
+      </div>
+      <div style="margin-top:8px;" class="small">
+        Nome: ${escapeHtml(name)} • E-mail: ${escapeHtml(email)}
+      </div>
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; font-weight:600;">Ver resumo detalhado (clique para ver)</summary>
+        <div style="margin-top:10px;">
+          ${generateDetailedFeedback(answers)}
+        </div>
+      </details>`;
+      // Show export buttons
+      document.getElementById('downloadBtn').style.display = 'inline-block';
+      document.getElementById('mailBtn').style.display = 'inline-block';
+      // Save last result for download
+      window.lastResult = { name, email, timestamp, score, percent, level, answers };
+      // Scroll to result
+      resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    // Escape HTML
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'})[m]);
+    }
+    // Generate detailed feedback with correct/incorrect
+    function generateDetailedFeedback(answers) {
+      let html = '<ol>';
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const user = answers[i];
+        const correctIdx = q.correct;
+        const correctText = q.options[correctIdx];
+        const userText = (user === null || user === undefined) ? '<em>Sem resposta</em>' : q.options[user];
+        const ok = user === correctIdx;
+        html += `<li style="margin-bottom:8px;"><strong>${escapeHtml(q.q)}</strong><div style="margin-top:6px;">Sua resposta: ${escapeHtml(userText)} ${ok ? '✅' : '❌'}<br>Resposta correta: <strong>${escapeHtml(correctText)}</strong></div></li>`;
+      }
+      html += '</ol>';
+      return html;
+    }
+    // Reset function
+    function resetQuiz() {
+      if (!confirm('Repor todas as respostas?')) return;
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.getElementById('resultArea').innerHTML = '';
+      document.getElementById('downloadBtn').style.display = 'none';
+      document.getElementById('mailBtn').style.display = 'none';
+      window.lastResult = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // Download CSV
+    function downloadCSV() {
+      if (!window.lastResult) {
+        alert('Submeta antes para descarregar o resultado.');
+        return;
+      }
+      const r = window.lastResult;
+      // Build CSV line
+      const header = ['timestamp','name','email','score','percent','level'];
+      const row = [r.timestamp, r.name, r.email, r.score, r.percent, r.level];
+      // Also append answers individually
+      for (let i = 0; i < r.answers.length; i++) {
+        header.push('q' + (i+1));
+        const v = r.answers[i] === null || r.answers[i] === undefined ? '' : r.answers[i];
+        row.push(v);
+      }
+      const csv = header.join(',') + '\n' + row.map(cell => `${String(cell).replace(/"/g,'""')}`).join(',') + '\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const fname = `resultado_teste_portugues_${(new Date()).toISOString().slice(0,19).replace(/[:T]/g,'-')}.csv`;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    // Open mail client with results in body
+    function openMailClient() {
+      if (!window.lastResult) {
+        alert('Submeta antes para enviar por e-mail.');
+        return;
+      }
+      const r = window.lastResult;
+      const to = encodeURIComponent(''); // leave blank — user can add recipient
+      const subject = encodeURIComponent('Resultado do Teste de Português');
+      const bodyLines = [
+        `Resultado do Teste de Português`,
+        `Data: ${r.timestamp}`,
+        `Nome: ${r.name}`,
+        `Email: ${r.email}`,
+        `Pontuação: ${r.score} / ${questions.length} (${r.percent}%)`,
+        `Nível: ${r.level}`,
+        '',
+        'Respostas (índices das opções):',
+        r.answers.map((a,i) => `Q${i+1}: ${a === null || a === undefined ? '-' : a}`).join('\n'),
+        '',
+        '---',
+        'Este e-mail foi preparado automaticamente a partir do formulário.'
+      ];
+      const body = encodeURIComponent(bodyLines.join('\n'));
+      // open mailto
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+    // On load: optionally shuffle questions? (kept static for fairness)
+    // Optionally prefill name/email from query string
+    (function prefillFromQuery() {
+      const params = new URLSearchParams(location.search);
+      const n = params.get('name');
+      const e = params.get('email');
+      if (n) document.getElementById('name').value = n;
+      if (e) document.getElementById('email').value = e;
+    })();
+  </script>
+</body>
+</html>
